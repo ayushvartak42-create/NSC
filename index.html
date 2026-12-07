@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nepali Snacks Corner | Authentic Nepali Food & Snacks Online</title>
+    <meta name="description"
+        content="Order authentic Nepali snacks online! Pan-India delivery across India. Steamed Momos, Sel Roti, Yomari, Chatpate, Sukuti Fry, Masala Chiya & more with pan-India delivery and UPI/Card payment.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css?v=3">
+</head>
+
+<body>
+
+    <!-- TOP ANNOUNCEMENT BAR -->
+    <div class="announcement-bar">
+        <div class="container announcement-content">
+            <span><i class="fa-solid fa-fire text-amber"></i> Special Offer: Use code <strong
+                    class="code-badge">NEPALI10</strong> for 10% OFF on all Momos & Combos!</span>
+            <div class="announcement-links">
+                <span><i class="fa-solid fa-phone"></i> +91 9881845506</span>
+                <span class="divider">|</span>
+                <span><i class="fa-solid fa-location-dot"></i> New Delhi - Guwahati - Pan-India Delivery</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN NAVBAR -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="brand-logo">
+                <div class="logo-icon"><i class="fa-solid fa-utensils"></i></div>
+                <div class="logo-text">
+                    <span class="brand-name">Nepali Snacks Corner</span>
+                    <span class="brand-nepali">नेपाली स्न्याक्स कर्नर</span>
+                </div>
+            </a>
+
+            <!-- Search Bar -->
+            <div class="nav-search-container">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="searchInput" placeholder="Search momos, sel roti, chatpate..."
+                    autocomplete="off">
+                <button class="clear-search-btn" id="clearSearchBtn" hidden><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="nav-menu" id="navMenu">
+                <a href="#menu" class="nav-link active">Menu</a>
+                <a href="#tracking" class="nav-link" id="openTrackBtn"><i class="fa-solid fa-truck-fast"></i> Track
+                    Order</a>
+                <a href="#contact" class="nav-link"><i class="fa-solid fa-envelope"></i> Contact Us</a>
+                <a href="#about" class="nav-link">Our Story</a>
+            </nav>
+
+            <!-- Action Controls -->
+            <div class="nav-actions">
+                <button class="theme-toggle-btn" id="themeToggleBtn" title="Toggle Theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button class="cart-trigger-btn" id="cartTriggerBtn">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span class="cart-label">Cart</span>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="container hero-container">
+            <div class="hero-text-content">
+                <span class="hero-tag"><i class="fa-solid fa-pepper-hot text-crimson"></i> 100% Authentic Himalayan
+                    Taste</span>
+                <h1 class="hero-title">Experience Fresh & Spicy <span class="gradient-text">Nepali Flavors</span> At
+                    Home</h1>
+                <p class="hero-subtitle">Handcrafted juicy Momos, golden Sel Roti, tangy Chatpate, & aromatic Himalayan
+                    Masala Chiya. Made with organic spices sourced directly from Nepal.</p>
+                <div class="hero-cta-group">
+                    <a href="#menu" class="btn btn-primary btn-lg"><i class="fa-solid fa-bowl-food"></i> Order Fresh
+                        Now</a>
+                    <button class="btn btn-outline btn-lg" id="trackOrderHeroBtn"><i
+                            class="fa-solid fa-location-crosshairs"></i> Track My Order</button>
+                </div>
+                <div class="hero-trust-badges">
+                    <div class="trust-item"><i class="fa-solid fa-bolt text-gold"></i> 30-Min Hot Delivery</div>
+                    <div class="trust-item"><i class="fa-solid fa-shield-halved text-success"></i> UPI & Paytm Payments
+                    </div>
+                    <div class="trust-item"><i class="fa-solid fa-star text-gold"></i> 4.9/5 Rating (2000+ Reviews)
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image-wrapper">
+                <img src="assets/hero_banner.jpg" alt="Nepali Snacks Showcase" class="hero-img">
+                <div class="floating-badge badge-top-right">
+                    <i class="fa-solid fa-fire text-crimson"></i>
+                    <div>
+                        <strong>Jhol Momo Special</strong>
+                        <span>⭐ 5.0 (188 Reviews)</span>
+                    </div>
+                </div>
+                <div class="floating-badge badge-bottom-left">
+                    <i class="fa-solid fa-wallet text-success"></i>
+                    <div>
+                        <strong>Instant Online Pay</strong>
+                        <span>UPI • Paytm • PhonePe</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATEGORY FILTER & MENU SECTION -->
+    <section class="menu-section" id="menu">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="sub-heading">Delicious Offerings</span>
+                <h2 class="section-title">Explore Our Authentic Menu</h2>
+                <p class="section-desc">Select from our hand-picked traditional treats, fiery appetizers, and soothing
+                    beverages.</p>
+            </div>
+
+            <!-- Categories Bar -->
+            <div class="category-filter-bar">
+                <button class="category-chip active" data-category="all">
+                    <i class="fa-solid fa-utensils"></i> All Items
+                </button>
+                <button class="category-chip" data-category="momo">
+                    <i class="fa-solid fa-dumpster-fire"></i> Momos Special
+                </button>
+                <button class="category-chip" data-category="crunchy">
+                    <i class="fa-solid fa-cookie-bite"></i> Crunchy Bites
+                </button>
+                <button class="category-chip" data-category="sweet">
+                    <i class="fa-solid fa-stroopwafel"></i> Sweet Treats
+                </button>
+                <button class="category-chip" data-category="traditional">
+                    <i class="fa-solid fa-drumstick-bite"></i> Traditional
+                </button>
+                <button class="category-chip" data-category="beverage">
+                    <i class="fa-solid fa-mug-hot"></i> Beverages & Chiya
+                </button>
+                <button class="category-chip" data-category="combo">
+                    <i class="fa-solid fa-boxes-packing"></i> Combo Packs
+                </button>
+            </div>
+
+            <!-- Filters Bar -->
+            <div class="filter-controls-row">
+                <div class="filter-group">
+                    <label><i class="fa-solid fa-filter"></i> Dietary:</label>
+                    <select id="vegFilter" class="filter-select">
+                        <option value="">All Types</option>
+                        <option value="1">🌱 Pure Veg Only</option>
+                        <option value="0">🍖 Non-Veg Only</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label><i class="fa-solid fa-pepper-hot"></i> Spice Level:</label>
+                    <select id="spicyFilter" class="filter-select">
+                        <option value="">Any Spice Level</option>
+                        <option value="0">Mild / Non-Spicy</option>
+                        <option value="1">🌶️ Medium</option>
+                        <option value="2">🌶️🌶️ Hot</option>
+                        <option value="3">🌶️🌶️🌶️ Extra Fiery</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label><i class="fa-solid fa-sort"></i> Sort By:</label>
+                    <select id="sortFilter" class="filter-select">
+                        <option value="default">Default Order</option>
+                        <option value="popular">Most Popular ⭐</option>
+                        <option value="rating">Highest Rated</option>
+                        <option value="price_low">Price: Low to High</option>
+                        <option value="price_high">Price: High to Low</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Product Grid -->
+            <div class="product-grid" id="productGrid">
+                <!-- Dynamically populated via app.js -->
+                <div class="loading-spinner">
+                    <i class="fa-solid fa-spinner fa-spin"></i> Loading delicious Nepali snacks...
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROMOTIONAL BANNER -->
+    <section class="promo-banner-section">
+        <div class="container promo-container">
+            <div class="promo-content">
+                <span class="promo-tag"><i class="fa-solid fa-crown text-gold"></i> Chef's Selection</span>
+                <h2>Royal Nepali Snack Combo Platter</h2>
+                <p>Enjoy a complete feast featuring Chicken Momos, Sel Roti, Sukuti Fry, Chatpate & Masala Chiya for 2-3
+                    people at an incredible discounted price!</p>
+                <div class="promo-price-box">
+                    <span class="old-price">₹950</span>
+                    <span class="new-price">₹750</span>
+                    <span class="save-badge">SAVE 21%</span>
+                </div>
+                <button class="btn btn-gold btn-lg" id="addComboBtn"><i class="fa-solid fa-cart-plus"></i> Add Combo to
+                    Cart</button>
+            </div>
+            <div class="promo-img-wrapper">
+                <img src="assets/hero_banner.jpg" alt="Combo Platter">
+            </div>
+        </div>
+    </section>
+
+    <!-- LIVE ORDER TRACKER MODAL / SECTION -->
+    <section class="tracker-section" id="trackingSection">
+        <div class="container">
+            <div class="tracker-card glass-card">
+                <div class="tracker-header">
+                    <h2><i class="fa-solid fa-truck-fast text-crimson"></i> Track Your Order Live</h2>
+                    <p>Enter your unique <strong>Order ID</strong> (e.g., NSC-89234) received after placing your order
+                        to check real-time kitchen and delivery progress.</p>
+                </div>
+                <div class="tracker-input-row">
+                    <input type="text" id="trackOrderIdInput" placeholder="Enter Order ID (e.g. NSC-89234)"
+                        autocomplete="off">
+                    <button class="btn btn-primary" id="searchOrderBtn"><i class="fa-solid fa-magnifying-glass"></i>
+                        Track Order</button>
+                </div>
+                <div id="trackerResultDisplay" class="tracker-result-display" hidden>
+                    <!-- Order details & Stepper injected here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ONLINE CONTACT & EMAIL FORM SECTION -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <div class="grid grid-2">
+                <div class="contact-info-card">
+                    <span class="sub-heading">Get In Touch</span>
+                    <h2>Contact Nepali Snacks Corner</h2>
+                    <p>Have questions about catering, corporate bulk orders, or online payment inquiries? Drop us an
+                        online message and our support team will respond to your email immediately!</p>
+
+                    <div class="contact-methods">
+                        <div class="contact-method-item">
+                            <div class="icon-circle"><i class="fa-solid fa-envelope"></i></div>
+                            <div>
+                                <strong>Online Email Support</strong>
+                                <p>nepalisnackscorner@gmail.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-method-item">
+                            <div class="icon-circle"><i class="fa-solid fa-phone"></i></div>
+                            <div>
+                                <strong>Customer Hotline</strong>
+                                <p>+91 9881845506</p>
+                            </div>
+                        </div>
+                        <div class="contact-method-item">
+                            <div class="icon-circle"><i class="fa-solid fa-location-dot"></i></div>
+                            <div>
+                                <strong>Main Restaurant & Kitchen</strong>
+                                <p>Main Branch: Connaught Place, New Delhi & Outlet: Fancy Bazar, Guwahati</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="social-links-box">
+                        <span>Follow Us:</span>
+                        <a href="https://www.facebook.com/" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/a.y.u.s.h2004/" target="_blank"><i
+                                class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                        <a href="https://api.whatsapp.com/send/?phone=9881845506&text=Hi%2C+I+have+a+question+about+your+services&type=phone_number&app_absent=0"
+                            target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <div class="contact-form-card glass-card">
+                    <h3><i class="fa-solid fa-paper-plane text-crimson"></i> Send Us an Online Message</h3>
+                    <form id="contactForm" onsubmit="return false;">
+                        <div class="form-group-row">
+                            <div class="form-group">
+                                <label for="contactName">Your Name *</label>
+                                <input type="text" id="contactName" required placeholder="e.g. Ayush Vartak">
+                            </div>
+                            <div class="form-group">
+                                <label for="contactEmail">Your Email *</label>
+                                <input type="email" id="contactEmail" required placeholder="name@example.com">
+                            </div>
+                        </div>
+                        <div class="form-group-row">
+                            <div class="form-group">
+                                <label for="contactPhone">Phone Number</label>
+                                <input type="tel" id="contactPhone" placeholder="+91 98XXXXXXXX">
+                            </div>
+                            <div class="form-group">
+                                <label for="contactSubject">Subject *</label>
+                                <input type="text" id="contactSubject" required
+                                    placeholder="e.g. Order Inquiry / Feedback">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactMessage">Your Message *</label>
+                            <textarea id="contactMessage" rows="4" required
+                                placeholder="Write your message or inquiry here..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block" id="sendContactBtn">
+                            <i class="fa-solid fa-paper-plane"></i> Send Online Email Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about-section" id="about">
+        <div class="container about-container">
+            <div class="about-text">
+                <span class="sub-heading">Our Heritage</span>
+                <h2>Crafting Authentic Nepali Snacks With Passion</h2>
+                <p>Founded in the heart of Kathmandu, <strong>Nepali Snacks Corner</strong> is dedicated to bringing
+                    authentic, vibrant Himalayan street food and traditional delicacies straight to your table.</p>
+                <p>Every Momo is wrapped by hand, every Sel Roti is cooked in fresh ghee, and our spices are
+                    stone-ground daily to preserve rich cultural heritage.</p>
+                <div class="about-stats">
+                    <div class="stat-box">
+                        <h3>50,000+</h3>
+                        <p>Orders Delivered</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3>100%</h3>
+                        <p>Fresh Spices</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3>30 Mins</h3>
+                        <p>Avg Delivery Time</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-col">
+                <div class="brand-logo">
+                    <div class="logo-icon"><i class="fa-solid fa-utensils"></i></div>
+                    <span class="brand-name">Nepali Snacks Corner</span>
+                </div>
+                <p class="footer-text">The finest online shop for authentic Nepali Momos, Sel Roti, Sukuti & traditional
+                    snacks.</p>
+                <div class="payment-logos-row">
+                    <span class="payment-badge upi-badge">UPI</span>
+                    <span class="payment-badge paytm-badge">Paytm</span>
+                    <span class="payment-badge phonepe-badge">PhonePe</span>
+                    <span class="payment-badge card-badge">Cards / COD</span>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#menu">Snacks Menu</a></li>
+                    <li><a href="#tracking">Track Your Order</a></li>
+                    <li><a href="#contact">Online Contact & Support</a></li>
+                    <li><a href="#about">About Our Kitchen</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Popular Categories</h4>
+                <ul class="footer-links">
+                    <li><a href="#menu" data-cat="momo">Steamed & Jhol Momos</a></li>
+                    <li><a href="#menu" data-cat="sweet">Sel Roti & Yomari</a></li>
+                    <li><a href="#menu" data-cat="crunchy">Chatpate & Wai Wai Sadeko</a></li>
+                    <li><a href="#menu" data-cat="traditional">Sukuti Fry & Bara</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Opening Hours</h4>
+                <p><i class="fa-regular fa-clock"></i> Sun - Sat: 9:00 AM - 10:00 PM</p>
+                <p><i class="fa-solid fa-truck-fast"></i> Fast Pan-India Delivery</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container footer-bottom-content">
+                <p>&copy; 2026 Nepali Snacks Corner (नेपाली स्न्याक्स कर्नर). All Rights Reserved.</p>
+                <p><a href="admin.html" style="color:#4B5563;"><i class="fa-solid fa-user-gear"></i> Seller Login</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CART SLIDE-OUT DRAWER -->
+    <div class="cart-drawer-overlay" id="cartOverlay"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h3><i class="fa-solid fa-bag-shopping text-crimson"></i> Your Shopping Bag</h3>
+            <button class="close-drawer-btn" id="closeCartBtn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <div class="cart-items-wrapper" id="cartItemsWrapper">
+            <!-- Items rendered via app.js -->
+        </div>
+
+        <div class="cart-summary-footer">
+            <div class="promo-code-box">
+                <input type="text" id="couponCodeInput" placeholder="Enter coupon code (e.g. NEPALI10)">
+                <button class="btn btn-sm btn-outline" id="applyCouponBtn">Apply</button>
+            </div>
+
+            <div class="summary-line">
+                <span>Subtotal</span>
+                <span id="cartSubtotal">₹0</span>
+            </div>
+            <div class="summary-line text-success" id="discountRow" hidden>
+                <span>Promo Discount</span>
+                <span id="cartDiscount">-₹0</span>
+            </div>
+            <div class="summary-line">
+                <span>Delivery Fee</span>
+                <span id="cartDeliveryFee">₹50</span>
+            </div>
+            <div class="summary-line total-line">
+                <strong>Total Amount</strong>
+                <strong id="cartTotal">₹0</strong>
+            </div>
+
+            <button class="btn btn-primary btn-block btn-lg" id="proceedCheckoutBtn">
+                Proceed to Online Checkout <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- PRODUCT QUICK VIEW MODAL -->
+    <div class="modal-overlay" id="productModalOverlay">
+        <div class="modal-content glass-card modal-lg">
+            <button class="modal-close-btn" id="closeProductModalBtn"><i class="fa-solid fa-xmark"></i></button>
+            <div id="productModalBody">
+                <!-- Dynamically loaded -->
+            </div>
+        </div>
+    </div>
+
+    <!-- PAYMENT & CHECKOUT MULTI-STEP MODAL -->
+    <div class="modal-overlay" id="checkoutModalOverlay">
+        <div class="modal-content glass-card modal-lg">
+            <button class="modal-close-btn" id="closeCheckoutModalBtn"><i class="fa-solid fa-xmark"></i></button>
+            <div class="checkout-header">
+                <h2><i class="fa-solid fa-shield-halved text-success"></i> Secure Online Checkout & Payment</h2>
+                <div class="checkout-stepper">
+                    <span class="step-indicator active" id="stepIndicator1">1. Delivery Info</span>
+                    <span class="step-line"></span>
+                    <span class="step-indicator" id="stepIndicator2">2. Select Payment</span>
+                    <span class="step-line"></span>
+                    <span class="step-indicator" id="stepIndicator3">3. Confirmation</span>
+                </div>
+            </div>
+
+            <div class="checkout-body" id="checkoutBody">
+                <!-- Step 1: Delivery Details -->
+                <div class="checkout-step" id="checkoutStep1">
+                    <h3>Delivery Details</h3>
+                    <div class="form-group-row">
+                        <div class="form-group">
+                            <label>Full Name *</label>
+                            <input type="text" id="chkName" required placeholder="e.g. Ayush Vartak">
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number *</label>
+                            <input type="tel" id="chkPhone" required placeholder="+977 98XXXXXXXX">
+                        </div>
+                    </div>
+                    <div class="form-group-row">
+                        <div class="form-group">
+                            <label>Email Address *</label>
+                            <input type="email" id="chkEmail" required placeholder="name@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label>City *</label>
+                            <select id="chkCity">
+                                <option value="New Delhi">New Delhi</option>
+                                <option value="Guwahati">Guwahati</option>
+                                <option value="Kolkata">Kolkata</option>
+                                <option value="Mumbai">Mumbai</option>
+                                <option value="Bengaluru">Bengaluru</option>
+                                <option value="Pune">Pune</option>
+                                <option value="Hyderabad">Hyderabad</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Full Street Address & Landmark *</label>
+                        <input type="text" id="chkAddress" required
+                            placeholder="e.g. House No. 42, Thamel Marg, near Garden of Dreams">
+                    </div>
+                    <button class="btn btn-primary btn-block" id="goToStep2Btn">Continue to Payment Selection <i
+                            class="fa-solid fa-arrow-right"></i></button>
+                </div>
+
+                <!-- Step 2: Payment Gateway Selection -->
+                <div class="checkout-step" id="checkoutStep2" hidden>
+                    <h3>Select Online Payment Method</h3>
+                    <p class="text-sm text-gray">Choose your preferred payment gateway for instant authorization.</p>
+
+                    <div class="payment-methods-grid">
+                        <label class="payment-card active">
+                            <input type="radio" name="paymentMethod" value="UPI" checked>
+                            <div class="payment-card-content">
+                                <div class="gw-logo upi-color"><i class="fa-solid fa-qrcode"></i> UPI / Scan QR
+                                </div>
+                                <span>GPay • PhonePe • Paytm • FamPay • BHIM</span>
+                            </div>
+                        </label>
+
+                        <label class="payment-card">
+                            <input type="radio" name="paymentMethod" value="Paytm">
+                            <div class="payment-card-content">
+                                <div class="gw-logo paytm-color"><i class="fa-solid fa-wallet"></i> Paytm Wallet / QR</div>
+                                <span>Scan QR or Paytm Wallet Authorization</span>
+                            </div>
+                        </label>
+
+                        <label class="payment-card">
+                            <input type="radio" name="paymentMethod" value="PhonePe">
+                            <div class="payment-card-content">
+                                <div class="gw-logo phonepe-color"><i class="fa-solid fa-shield-halved"></i> PhonePe / QR
+                                </div>
+                                <span>Scan QR or PhonePe UPI Authorization</span>
+                            </div>
+                        </label>
+
+                        <label class="payment-card">
+                            <input type="radio" name="paymentMethod" value="NetBanking">
+                            <div class="payment-card-content">
+                                <div class="gw-logo netbanking-color"><i class="fa-solid fa-building-columns"></i> Net
+                                    Banking</div>
+                                <span>SBI / HDFC / ICICI / Axis / Kotak</span>
+                            </div>
+                        </label>
+
+                        <label class="payment-card">
+                            <input type="radio" name="paymentMethod" value="Card">
+                            <div class="payment-card-content">
+                                <div class="gw-logo card-color"><i class="fa-solid fa-credit-card"></i> Debit/Credit
+                                    Card</div>
+                                <span>Visa / MasterCard / RuPay</span>
+                            </div>
+                        </label>
+
+                        <label class="payment-card">
+                            <input type="radio" name="paymentMethod" value="COD">
+                            <div class="payment-card-content">
+                                <div class="gw-logo cod-color"><i class="fa-solid fa-hand-holding-dollar"></i> Cash on
+                                    Delivery</div>
+                                <span>Pay cash upon doorstep arrival</span>
+                            </div>
+                        </label>
+                    </div>
+
+                    <!-- Dynamic Gateway Simulation Inputs -->
+                    <div class="gateway-simulation-box" id="gatewaySimulationBox">
+                        <!-- Rendered dynamically depending on payment choice -->
+                    </div>
+
+                    <div class="checkout-actions-row">
+                        <button class="btn btn-outline" id="backToStep1Btn"><i class="fa-solid fa-arrow-left"></i>
+                            Back</button>
+                        <button class="btn btn-primary flex-grow" id="authorizePaymentBtn">
+                            <i class="fa-solid fa-lock"></i> Authorize & Pay Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Receipt & Success -->
+                <div class="checkout-step" id="checkoutStep3" hidden>
+                    <!-- Receipt rendered dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LIVE WEBSITE RATING WIDGET -->
+    <button id="siteRateFab"><i class="fa-solid fa-star"></i> Rate Us</button>
+
+    <div class="modal-overlay" id="siteRatingModalOverlay">
+        <div class="modal-content glass-card">
+            <button class="modal-close-btn" id="closeSiteRatingBtn"><i class="fa-solid fa-xmark"></i></button>
+            <h3 style="text-align:center;"><i class="fa-solid fa-heart text-crimson"></i> How Was Your Experience?</h3>
+            <p id="siteRatingLive" class="text-sm text-gray" style="text-align:center; margin-bottom:15px;">Loading live
+                rating...</p>
+
+            <div style="text-align:center; font-size:2rem; color:#F59E0B; cursor:pointer; margin-bottom:15px;"
+                id="siteStarPicker">
+                <i class="fa-solid fa-star star-opt" data-val="1" onclick="setSiteRating(1)"></i>
+                <i class="fa-solid fa-star star-opt" data-val="2" onclick="setSiteRating(2)"></i>
+                <i class="fa-solid fa-star star-opt" data-val="3" onclick="setSiteRating(3)"></i>
+                <i class="fa-solid fa-star star-opt" data-val="4" onclick="setSiteRating(4)"></i>
+                <i class="fa-solid fa-star star-opt" data-val="5" onclick="setSiteRating(5)"></i>
+            </div>
+            <p id="siteRatingLabel" class="text-center text-muted text-sm" style="margin-bottom:15px;">5 - Excellent!
+            </p>
+
+            <div class="form-group">
+                <label>Your Name *</label>
+                <input type="text" id="siteReviewerName" placeholder="e.g. Ayush Vartak">
+            </div>
+            <div class="form-group">
+                <label>Feedback (optional)</label>
+                <textarea id="siteReviewComment" rows="3"
+                    placeholder="What did you like? What can we improve?"></textarea>
+            </div>
+            <button class="btn btn-primary btn-block" id="submitSiteRatingBtn">
+                <i class="fa-solid fa-paper-plane"></i> Submit Rating
+            </button>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Javascript File -->
+    <script src="app.js?v=3"></script>
+</body>
+
+</html>

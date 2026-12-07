@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller Admin | Nepali Snacks Corner</title>
+    <meta name="robots" content="noindex">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+
+    <!-- LOGIN GATE -->
+    <div class="admin-login-overlay active" id="adminLoginOverlay">
+        <form class="admin-login-card glass-card" id="adminLoginForm" onsubmit="return false;">
+            <div class="logo-icon" style="margin: 0 auto 15px;"><i class="fa-solid fa-user-gear"></i></div>
+            <h2>Seller Login</h2>
+            <p class="text-sm text-gray">Nepali Snacks Corner - Admin Panel</p>
+            <div class="form-group" style="margin-top:20px;">
+                <label for="adminPin">Admin PIN *</label>
+                <input type="password" id="adminPin" placeholder="Enter your admin PIN" autocomplete="off">
+            </div>
+            <button class="btn btn-primary btn-block" id="adminLoginBtn"><i class="fa-solid fa-unlock"></i> Enter Dashboard</button>
+        </form>
+    </div>
+
+    <!-- ADMIN LAYOUT -->
+    <div class="admin-layout" id="adminLayout" hidden>
+
+        <!-- SIDEBAR -->
+        <aside class="admin-sidebar">
+            <a href="index.html" class="brand-logo" style="padding: 0 10px;">
+                <div class="logo-icon"><i class="fa-solid fa-utensils"></i></div>
+                <div class="logo-text">
+                    <span class="brand-name">NSC Admin</span>
+                    <span class="brand-nepali">सेलर ड्यासबोर्ड</span>
+                </div>
+            </a>
+
+            <nav class="admin-nav">
+                <button class="admin-nav-btn active" data-view="dashboard"><i class="fa-solid fa-chart-line"></i> Dashboard</button>
+                <button class="admin-nav-btn" data-view="products"><i class="fa-solid fa-bowl-food"></i> Menu Manager</button>
+                <button class="admin-nav-btn" data-view="orders"><i class="fa-solid fa-truck-fast"></i> Orders <span class="nav-pill" id="activeOrdersPill">0</span></button>
+                <button class="admin-nav-btn" data-view="messages"><i class="fa-solid fa-inbox"></i> Inbox <span class="nav-pill" id="messagesPill">0</span></button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="index.html" class="btn btn-outline btn-sm btn-block"><i class="fa-solid fa-store"></i> View Storefront</a>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="admin-main">
+
+            <!-- TOPBAR -->
+            <header class="admin-topbar">
+                <h1 id="viewTitle"><i class="fa-solid fa-chart-line text-crimson"></i> Dashboard Overview</h1>
+                <div class="topbar-actions">
+                    <span class="live-dot"></span><span class="text-sm text-gray">Live</span>
+                    <button class="btn btn-sm btn-outline" onclick="refreshAll()"><i class="fa-solid fa-rotate"></i> Refresh</button>
+                </div>
+            </header>
+
+            <!-- DASHBOARD VIEW -->
+            <section class="admin-view" id="view-dashboard">
+                <div class="stats-grid">
+                    <div class="stat-card glass-card">
+                        <div class="stat-icon crimson-bg"><i class="fa-solid fa-receipt"></i></div>
+                        <div><strong id="statOrders">0</strong><span>Total Orders</span></div>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <div class="stat-icon green-bg"><i class="fa-solid fa-sack-dollar"></i></div>
+                        <div><strong id="statRevenue">₹0</strong><span>Paid Revenue</span></div>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <div class="stat-icon gold-bg"><i class="fa-solid fa-bowl-food"></i></div>
+                        <div><strong id="statProducts">0</strong><span>Menu Items</span></div>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <div class="stat-icon blue-bg"><i class="fa-solid fa-motorcycle"></i></div>
+                        <div><strong id="statActive">0</strong><span>Active Orders</span></div>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <div class="stat-icon purple-bg"><i class="fa-solid fa-envelope-open-text"></i></div>
+                        <div><strong id="statMessages">0</strong><span>Contact Messages</span></div>
+                    </div>
+                </div>
+
+                <div class="recent-panel glass-card">
+                    <h3><i class="fa-solid fa-clock-rotate-left text-crimson"></i> Latest Orders</h3>
+                    <table class="admin-table" id="recentOrdersTable">
+                        <thead><tr><th>Order ID</th><th>Customer</th><th>Total</th><th>Status</th></tr></thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- PRODUCTS VIEW -->
+            <section class="admin-view" id="view-products" hidden>
+                <div class="panel-toolbar">
+                    <input type="text" id="productSearchInput" placeholder="Search menu items...">
+                    <button class="btn btn-primary" id="addProductBtn"><i class="fa-solid fa-plus"></i> Add New Item</button>
+                </div>
+                <div class="glass-card table-wrap">
+                    <table class="admin-table" id="productsTable">
+                        <thead>
+                            <tr><th>ID</th><th>Item</th><th>Category</th><th>Price (₹)</th><th>Rating</th><th>Veg</th><th>Actions</th></tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ORDERS VIEW -->
+            <section class="admin-view" id="view-orders" hidden>
+                <div class="panel-toolbar">
+                    <select id="orderStatusFilter" class="filter-select">
+                        <option value="">All Statuses</option>
+                        <option>Received</option>
+                        <option>Preparing</option>
+                        <option>Out for Delivery</option>
+                        <option>Delivered</option>
+                    </select>
+                    <span class="text-sm text-gray" id="ordersCountLabel"></span>
+                </div>
+                <div id="ordersList" class="orders-list"></div>
+            </section>
+
+            <!-- MESSAGES VIEW -->
+            <section class="admin-view" id="view-messages" hidden>
+                <div id="messagesList" class="messages-list"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- PRODUCT ADD/EDIT MODAL -->
+    <div class="modal-overlay" id="productEditModal">
+        <div class="modal-content glass-card">
+            <button class="modal-close-btn" id="closeProductEditModalBtn"><i class="fa-solid fa-xmark"></i></button>
+            <h3 id="productModalHeading"><i class="fa-solid fa-plus text-crimson"></i> Add New Menu Item</h3>
+            <form id="productEditForm" onsubmit="return false;">
+                <input type="hidden" id="peId">
+                <div class="form-group-row">
+                    <div class="form-group">
+                        <label>Name (English) *</label>
+                        <input type="text" id="peName" placeholder="e.g. Chicken Sekuwa">
+                    </div>
+                    <div class="form-group">
+                        <label>Name (Nepali)</label>
+                        <input type="text" id="peNameNp" placeholder="e.g. चिकन सेकुवा">
+                    </div>
+                </div>
+                <div class="form-group-row">
+                    <div class="form-group">
+                        <label>Price (₹ Indian Rupees) *</label>
+                        <input type="number" id="pePrice" min="0" step="1" placeholder="e.g. 250">
+                    </div>
+                    <div class="form-group">
+                        <label>Category *</label>
+                        <select id="peCategory">
+                            <option value="momo">Momos</option>
+                            <option value="crunchy">Crunchy Bites</option>
+                            <option value="sweet">Sweet Treats</option>
+                            <option value="traditional">Traditional</option>
+                            <option value="beverage">Beverages & Chiya</option>
+                            <option value="combo">Combo Packs</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group-row">
+                    <div class="form-group">
+                        <label>Spicy Level</label>
+                        <select id="peSpicy">
+                            <option value="0">Mild / Non-spicy</option>
+                            <option value="1">🌶️ Medium</option>
+                            <option value="2">🌶️🌶️ Hot</option>
+                            <option value="3">🌶️🌶️🌶️ Extra Fiery</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Type</label>
+                        <select id="peVeg">
+                            <option value="1">🌱 Veg</option>
+                            <option value="0">🍖 Non-Veg</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="peDesc" rows="2" placeholder="Short tasty description..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Ingredients</label>
+                    <input type="text" id="peIngredients" placeholder="Comma separated ingredients">
+                </div>
+                <div class="form-group">
+                    <label>Prep Time</label>
+                    <input type="text" id="pePrep" placeholder="e.g. 15 mins">
+                </div>
+                <div class="form-group">
+                    <label>Product Image</label>
+                    <div class="image-picker-row">
+                        <img id="peImagePreview" class="image-preview" src="" alt="" hidden>
+                        <div class="image-picker-controls">
+                            <select id="peImage">
+                                <option value="assets/momo_platter.jpg">Momo Platter</option>
+                                <option value="assets/sel_roti_yomari.jpg">Sel Roti / Sweets</option>
+                                <option value="assets/hero_banner.jpg">Snacks Banner</option>
+                            </select>
+                            <label class="btn btn-sm btn-outline upload-btn" for="peImageFile"><i class="fa-solid fa-upload"></i> Upload Photo</label>
+                            <input type="file" id="peImageFile" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+                        </div>
+                    </div>
+                    <small class="text-gray text-sm" id="peImageHint">Choose a stock image or upload your own photo (png/jpg/webp/gif).</small>
+                </div>
+                <button class="btn btn-primary btn-block" id="saveProductBtn"><i class="fa-solid fa-floppy-disk"></i> Save Item</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ORDER ITEMS MODAL -->
+    <div class="modal-overlay" id="orderItemsModal">
+        <div class="modal-content glass-card modal-lg">
+            <button class="modal-close-btn" id="closeOrderItemsModalBtn"><i class="fa-solid fa-xmark"></i></button>
+            <div id="orderItemsBody"></div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
